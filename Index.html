@@ -1,0 +1,282 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Para Ti ❤️</title> 
+
+<style> 
+
+body{ 
+margin:0; 
+font-family:'Segoe UI', sans-serif; 
+background: linear-gradient(120deg,#ff9a9e,#fad0c4); 
+overflow-x:hidden;
+}
+
+/* INTRO */
+
+#intro{ 
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+color:white;
+z-index:10;
+}
+
+#intro h1{ 
+font-size:48px;
+max-width:900px;
+line-height:1.3;
+margin:0;
+animation: aparecer 2s ease;
+}
+
+#intro button{ 
+margin-top:40px;
+padding:16px 40px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+#intro button:hover{ 
+transform:scale(1.08);
+}
+
+/* CARTA */
+
+#carta{
+display:none;
+padding:80px 20px;
+}
+
+.contenido{
+background:white;
+padding:80px 40px 40px 40px;
+border-radius:20px;
+width:70%;
+margin:auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+animation: subir 1.5s ease;
+position:relative;
+}
+
+h2{
+color:#ff4d6d;
+text-align:center;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+color:#444;
+line-height:1.6;
+margin-top:20px;
+}
+
+/* FOTOS */
+
+.foto-arriba{
+width:180px;
+border-radius:15px;
+position:absolute;
+top:-60px;
+left:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.foto-centro{
+display:block;
+margin:30px auto;
+width:250px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.foto-final{
+display:block;
+margin:40px auto 0 auto;
+width:220px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* FLORES */
+
+.flor{
+position:fixed;
+width:300px;
+pointer-events:none;
+z-index:0;
+
+/* elimina el fondo blanco visualmente */
+mix-blend-mode:multiply;
+}
+
+.flor1{
+top:-40px;
+left:-40px;
+}
+
+.flor2{
+top:-40px;
+right:-40px;
+}
+
+.flor3{
+bottom:-40px;
+left:-40px;
+}
+
+.flor4{
+bottom:-40px;
+right:-40px;
+}
+
+/* CORAZONES */
+
+.corazon{
+position:absolute;
+color:red;
+font-size:20px;
+animation: flotar 6s linear infinite;
+}
+
+/* ANIMACIONES */
+
+@keyframes flotar{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+@keyframes aparecer{
+from{opacity:0;transform:scale(0.8)}
+to{opacity:1;transform:scale(1)}
+}
+
+@keyframes subir{
+from{opacity:0;transform:translateY(50px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+<source src="musica1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FLORES -->
+<img src="flor1.png" class="flor flor1">
+<img src="flor3.png" class="flor flor2">
+<img src="flor4.png" class="flor flor3">
+<img src="flor2.png" class="flor flor4">
+
+<!-- INTRO -->
+
+<div id="intro">
+<h1>Tengo algo muy especial para ti mi niña ❤️</h1>
+<button onclick="abrirCarta()">Abrir carta 💌</button>
+</div>
+
+<!-- CARTA -->
+
+<div id="carta">
+
+<div class="contenido">
+
+<img src="baby3.jpeg" class="foto-arriba">
+
+<h2>Para el amor de mi vida</h2>
+
+<p>
+Que tal, cariño.
+
+Me conmueve volver a escribirte, porque son tantos los sentimientos que a veces no sé cómo explicarlos ni expresarlos. A veces me detengo simplemente para observar la belleza que eres, y me gusta sentir esa emoción cuando miro tus ojos, esa mirada tan linda y dominante que tienes.
+
+Tus encantos, tanto físicos como sentimentales, deseo conocerlos todos a fondo, porque eso me hace sentir tan especial que quisiera que fuera para siempre. Eres la motivación que todo hombre desea, y eso provoca que lleve tanto tiempo enamorado de ti. Y eso nunca cambiará.
+
+Sé que eres la mujer que quiero para toda la vida. Me esforzaré por crear más recuerdos que perduren para siempre, así lo decido yo. Espero y deseo de todo corazón que quieras acompañarme en un camino lleno de retos, pero también de momentos maravillosos que nazcan de nuestro amor. Quiero que seas parte de todo ello, porque sé que somos complemento el uno del otro. Eres mi engranaje de vida.
+
+Te quiero como en un inicio, y te amaré por el resto de mi vida.
+</p>
+
+<img src="baby2.jpeg" class="foto-centro">
+
+<p>
+No quería incluir mucho, pero hay algo que también necesito decir. Me duele pensar que te hice llorar, y te prometo que no quiero volver a hacerlo. No quiero imaginar cuánto dolor pude provocar en tu corazón. No quise hacerlo… y aun así me sigo atormentando por ese mal momento que te hice pasar.
+
+No tengo intención de herir tus emociones. Yo solo quería ayudar, pero terminé arruinándolo todo. Te hice sentir menos, y eso no es justo. Cuando me lo contaste, también creó heridas en mi corazón, heridas que merezco con justa razón. Solo deseo que algún día puedas perdonarme.
+
+A veces pienso que por esas acciones es que me preguntas: “¿Me odias?”
+
+Pero, sobre todas las cosas, lo único que quiero es verte sonriendo a mi lado. Por eso predominan en mí tantos recuerdos bellos: lo que sentí en nuestro primer beso, las veces que comimos juntos, las visitas a tu lugar de confianza, las reuniones con tu familia. Todo eso me provoca una mezcla de felicidad y amor que me impulsa a despertar cada día y vivirlo como si fuera el último.
+
+Te he soñado tantas veces que no sé cómo explicarte lo loco que estoy por ti…
+Simplemente mi corazón, mis pensamientos y mi alma son tuyos, y desean que seas tú quien cuide de ellos por toda la eternidad.
+</p>
+
+<p>
+Si algún día dudas de lo mucho que te amo,
+solo recuerda que incluso en mis pensamientos
+siempre estás tú.
+</p>
+
+<img src="baby1.jpeg" class="foto-final">
+
+<p style="text-align:center;font-size:24px;">
+❤️ Te amo muchísimo ❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function abrirCarta(){
+document.getElementById("intro").style.display="none";
+document.getElementById("carta").style.display="block";
+document.getElementById("musica").play();
+}
+
+/* corazones flotando */
+
+setInterval(()=>{
+
+let corazon=document.createElement("div");
+corazon.className="corazon";
+corazon.innerHTML="❤️";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
