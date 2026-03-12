@@ -1,190 +1,173 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para ti ❤️</title>
 
-<title>Para Ti ❤️</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Playfair+Display&display=swap" rel="stylesheet">
 
 <style>
 
 body{
 margin:0;
-font-family:'Poppins',sans-serif;
-background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1dc);
+padding:0;
+background: linear-gradient(#ffe6f0,#fff);
+font-family: 'Playfair Display', serif;
 overflow-x:hidden;
 }
 
-/* INTRO */
+/* CORAZONES FLOTANDO */
 
-#intro{
+.corazones{
 position:fixed;
 top:0;
 left:0;
 width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.corazon{
+position:absolute;
+color:#ff4d88;
+font-size:24px;
+animation:flotar 10s linear infinite;
+}
+
+@keyframes flotar{
+0%{
+transform:translateY(100vh) scale(0.5);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh) scale(1.2);
+opacity:0;
+}
+}
+
+/* INTRO */
+
+.intro{
 height:100vh;
 display:flex;
 flex-direction:column;
 justify-content:center;
 align-items:center;
 text-align:center;
-
-background:#FA8072; /* rosa salmón */
-
-color:white;
-z-index:10;
+background:linear-gradient(#ffd6e7,#fff);
 }
 
-#intro h1{
-font-size:42px;
-max-width:700px;
-line-height:1.3;
-font-family:'Dancing Script',cursive;
+.intro h1{
+font-family:'Dancing Script', cursive;
+font-size:60px;
+color:#d63384;
 }
 
-#intro button{
-margin-top:35px;
-padding:16px 40px;
+.intro p{
+font-size:22px;
+margin:20px;
+}
+
+.boton{
+padding:15px 40px;
 font-size:20px;
 border:none;
-border-radius:40px;
-background:white;
-color:#ff4d6d;
+border-radius:30px;
+background:#ff4d88;
+color:white;
 cursor:pointer;
-font-weight:bold;
-box-shadow:0 10px 25px rgba(0,0,0,0.2);
 transition:0.3s;
 }
 
-#intro button:hover{
-transform:scale(1.08);
+.boton:hover{
+transform:scale(1.1);
 }
 
 /* CARTA */
 
-#carta{
+.contenedor{
 display:none;
-padding:80px 20px;
+justify-content:center;
+align-items:center;
+min-height:100vh;
 }
 
-.contenido{
+.carta{
+width:800px;
+min-height:600px;
 background:white;
-padding:80px 25px 40px 25px;
-border-radius:20px;
-width:90%;
-max-width:800px;
-margin:auto;
-box-shadow:0 10px 30px rgba(0,0,0,0.2);
+padding:60px;
+border-radius:15px;
+box-shadow:0px 10px 40px rgba(0,0,0,0.2);
 position:relative;
-animation:subir 1.5s ease;
+animation:aparecer 2s ease;
 }
 
-h2{
-font-family:'Dancing Script',cursive;
-color:#ff4d6d;
+h1{
 text-align:center;
-font-size:36px;
+font-family:'Dancing Script', cursive;
+font-size:48px;
+color:#d63384;
 }
 
-p{
-font-size:18px;
-color:#444;
-line-height:1.7;
-margin-top:20px;
+.texto{
+font-size:20px;
+line-height:1.8;
+margin-top:30px;
+text-align:center;
 }
 
 /* FOTOS */
 
-.foto-arriba{
-width:130px;
+.foto{
+width:150px;
+height:150px;
+object-fit:cover;
 border-radius:15px;
-position:absolute;
-top:-50px;
-left:20px;
-box-shadow:0 10px 20px rgba(0,0,0,0.2);
+box-shadow:0px 5px 20px rgba(0,0,0,0.2);
 }
 
-.foto-centro{
+.foto1{
+position:absolute;
+top:20px;
+left:20px;
+}
+
+.foto2{
 display:block;
 margin:30px auto;
-width:100%;
-max-width:260px;
-border-radius:15px;
-box-shadow:0 10px 20px rgba(0,0,0,0.2);
 }
 
-.foto-final{
-display:block;
-margin:40px auto;
-width:100%;
-max-width:240px;
-border-radius:15px;
-box-shadow:0 10px 20px rgba(0,0,0,0.2);
+.foto3{
+position:absolute;
+bottom:20px;
+right:20px;
 }
 
-/* FLORES */
+/* FLORES (más grandes) */
 
 .flor{
-position:fixed;
-width:220px;
-pointer-events:none;
-z-index:0;
+position:absolute;
+width:180px;
+opacity:0.9;
 mix-blend-mode:multiply;
 }
 
-.flor1{top:-40px;left:-40px;}
-.flor2{top:-40px;right:-40px;}
-.flor3{bottom:-40px;left:-40px;}
-.flor4{bottom:-40px;right:-40px;}
+.flor1{ top:-60px; left:-60px; }
+.flor2{ top:-60px; right:-60px; }
+.flor3{ bottom:-60px; left:-60px; }
+.flor4{ bottom:-60px; right:-60px; }
 
-/* CORAZONES */
-
-.corazon{
-position:absolute;
-color:red;
-font-size:20px;
-animation:flotar 6s linear infinite;
+@keyframes aparecer{
+from{
+opacity:0;
+transform:translateY(50px);
 }
-
-@keyframes flotar{
-0%{transform:translateY(100vh);opacity:1}
-100%{transform:translateY(-10vh);opacity:0}
+to{
+opacity:1;
+transform:translateY(0);
 }
-
-@keyframes subir{
-from{opacity:0;transform:translateY(50px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-/* RESPONSIVE */
-
-@media (max-width:768px){
-
-#intro h1{
-font-size:32px;
-padding:0 20px;
-}
-
-h2{
-font-size:28px;
-}
-
-p{
-font-size:17px;
-}
-
-.foto-arriba{
-width:100px;
-left:10px;
-}
-
-.flor{
-width:160px;
-}
-
 }
 
 </style>
@@ -192,33 +175,40 @@ width:160px;
 
 <body>
 
+<!-- CORAZONES -->
+<div class="corazones" id="corazones"></div>
+
+<!-- MUSICA -->
 <audio id="musica" loop>
 <source src="musica1.mp3" type="audio/mpeg">
 </audio>
 
-<img src="flor1.png" class="flor flor1">
-<img src="flor3.png" class="flor flor2">
-<img src="flor4.png" class="flor flor3">
-<img src="flor2.png" class="flor flor4">
+<div class="intro" id="intro">
 
-<!-- INTRO -->
+<h1>Para alguien muy especial ❤️</h1>
 
-<div id="intro">
-<h1>Tengo algo muy especial para ti mi niña ❤️</h1>
-<button onclick="abrirCarta()">Abrir carta 💌</button>
+<p>Hay cosas que el corazón quiere decir…<br>
+y esta carta es una de ellas.</p>
+
+<button class="boton" onclick="abrirCarta()">Abrir carta 💌</button>
+
 </div>
 
-<!-- CARTA -->
+<div class="contenedor" id="carta">
 
-<div id="carta">
+<div class="carta">
 
-<div class="contenido">
+<img class="flor flor1" src="flor1.png">
+<img class="flor flor2" src="flor2.png">
+<img class="flor flor3" src="flor3.png">
+<img class="flor flor4" src="flor4.png">
 
-<img src="baby3.jpeg" class="foto-arriba">
+<img class="foto foto1" src="baby2.jpeg">
 
-<h2>Para el amor de mi vida</h2>
+<h1>Para el amor de mi vida ❤️</h1>
 
-<p>
+<div class="texto">
+
 Que tal, cariño.
 
 Me conmueve volver a escribirte, porque son tantos los sentimientos que a veces no sé cómo explicarlos ni expresarlos. A veces me detengo simplemente para observar la belleza que eres, y me gusta sentir esa emoción cuando miro tus ojos, esa mirada tan linda y dominante que tienes.
@@ -228,11 +218,13 @@ Tus encantos, tanto físicos como sentimentales, deseo conocerlos todos a fondo,
 Sé que eres la mujer que quiero para toda la vida. Me esforzaré por crear más recuerdos que perduren para siempre, así lo decido yo. Espero y deseo de todo corazón que quieras acompañarme en un camino lleno de retos, pero también de momentos maravillosos que nazcan de nuestro amor. Quiero que seas parte de todo ello, porque sé que somos complemento el uno del otro. Eres mi engranaje de vida.
 
 Te quiero como en un inicio, y te amaré por el resto de mi vida.
-</p>
 
-<img src="baby2.jpeg" class="foto-centro">
+</div>
 
-<p>
+<img class="foto foto2" src="baby1.jpeg">
+
+<div class="texto">
+
 No quería incluir mucho, pero hay algo que también necesito decir. Me duele pensar que te hice llorar, y te prometo que no quiero volver a hacerlo. No quiero imaginar cuánto dolor pude provocar en tu corazón. No quise hacerlo… y aun así me sigo atormentando por ese mal momento que te hice pasar.
 
 No tengo intención de herir tus emociones. Yo solo quería ayudar, pero terminé arruinándolo todo. Te hice sentir menos, y eso no es justo. Cuando me lo contaste, también creó heridas en mi corazón, heridas que merezco con justa razón. Solo deseo que algún día puedas perdonarme.
@@ -243,43 +235,52 @@ Pero, sobre todas las cosas, lo único que quiero es verte sonriendo a mi lado. 
 
 Te he soñado tantas veces que no sé cómo explicarte lo loco que estoy por ti…
 Simplemente mi corazón, mis pensamientos y mi alma son tuyos, y desean que seas tú quien cuide de ellos por toda la eternidad.
-</p>
-
-<img src="baby1.jpeg" class="foto-final">
-
-<p style="text-align:center;font-size:24px;">
-❤️ Te amo muchísimo ❤️
-</p>
 
 </div>
+
+
+
 
 </div>
 
 <script>
 
+/* abrir carta */
+
 function abrirCarta(){
+
 document.getElementById("intro").style.display="none";
-document.getElementById("carta").style.display="block";
+document.getElementById("carta").style.display="flex";
+
 document.getElementById("musica").play();
+
 }
 
-/* corazones */
+/* corazones flotando */
 
-setInterval(()=>{
+function crearCorazon(){
 
-let corazon=document.createElement("div");
-corazon.className="corazon";
-corazon.innerHTML="❤️";
-corazon.style.left=Math.random()*100+"vw";
-corazon.style.fontSize=(Math.random()*20+10)+"px";
+const corazon=document.createElement("div");
 
-document.body.appendChild(corazon);
+corazon.classList.add("corazon");
+
+corazon.innerHTML="❤";
+
+corazon.style.left=Math.random()*100+"%";
+
+corazon.style.fontSize=(20+Math.random()*30)+"px";
+
+corazon.style.animationDuration=(6+Math.random()*5)+"s";
+
+document.getElementById("corazones").appendChild(corazon);
 
 setTimeout(()=>{
 corazon.remove();
-},6000);
+},10000);
 
-},500);
+}
+
+setInterval(crearCorazon,500);
 
 </script>
 
